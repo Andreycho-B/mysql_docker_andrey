@@ -1,0 +1,24 @@
+services:
+  db:
+    image: mysql:8.0
+    restart: always
+    environment:
+      MYSQL_ROOT_USER: Andrey
+      MYSQL_ROOT_PASSWORD: Andrey123
+      MYSQL_DATABASE: mi_base_de_datos
+    ports:
+      - "5435:3306"
+    volumes:
+      - ./mysql_data:/var/lib/mysql
+
+  phpmyadmin:
+    image: phpmyadmin/phpmyadmin
+    restart: always
+    environment:
+      PMA_HOST: db
+      PMA_PORT: 3306
+      MYSQL_ROOT_PASSWORD: Andrey123
+    ports:
+      - "8080:80"
+    depends_on:
+      - db
